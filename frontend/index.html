@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Threat Detection Dashboard</title>
+    <meta name="description" content="Intelligent API Threat Detection System — Real-time security monitoring dashboard with anomaly detection">
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- ─── Navigation Bar ─────────────────────────────────── -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🛡️</span>
+            <h1>API Threat Detection</h1>
+        </div>
+        <div class="nav-actions">
+            <span class="status-badge" id="systemStatus">
+                <span class="status-dot"></span>
+                System Active
+            </span>
+            <button class="btn btn-simulate" id="simulateBtn" onclick="simulateAttack()">
+                ⚡ Simulate Attack
+            </button>
+            <button class="btn btn-analyze" onclick="runAnalysis()">
+                🧠 Run ML Analysis
+            </button>
+            <button class="btn btn-refresh" onclick="refreshDashboard()">
+                🔄 Refresh
+            </button>
+        </div>
+    </nav>
+
+    <!-- ─── Main Content ───────────────────────────────────── -->
+    <main class="dashboard">
+        <!-- ─── Stats Cards ───────────────────────────── -->
+        <section class="stats-grid">
+            <div class="stat-card" id="totalLogsCard">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalLogs">0</span>
+                    <span class="stat-label">Total Logs</span>
+                </div>
+            </div>
+            <div class="stat-card alert-card" id="totalAlertsCard">
+                <div class="stat-icon">🚨</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalAlerts">0</span>
+                    <span class="stat-label">Active Alerts</span>
+                </div>
+            </div>
+            <div class="stat-card" id="uniqueIpsCard">
+                <div class="stat-icon">🌐</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="uniqueIps">0</span>
+                    <span class="stat-label">Unique IPs</span>
+                </div>
+            </div>
+            <div class="stat-card" id="threatLevelCard">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="threatLevel">Low</span>
+                    <span class="stat-label">Threat Level</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Charts Row ────────────────────────────── -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <h2 class="chart-title">📈 Traffic Volume (Last 24h)</h2>
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h2 class="chart-title">🏆 Top IP Addresses</h2>
+                <div class="chart-container">
+                    <canvas id="topIpsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Second Charts Row ─────────────────────── -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <h2 class="chart-title">🎯 Alert Distribution</h2>
+                <div class="chart-container chart-container-sm">
+                    <canvas id="alertTypeChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h2 class="chart-title">📊 Severity Breakdown</h2>
+                <div class="chart-container chart-container-sm">
+                    <canvas id="severityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── Alerts Table ──────────────────────────── -->
+        <section class="table-card">
+            <div class="table-header">
+                <h2 class="chart-title">🚨 Security Alerts</h2>
+                <span class="alert-count" id="alertCount">0 alerts</span>
+            </div>
+            <div class="table-wrapper">
+                <table id="alertsTable">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>IP Address</th>
+                            <th>Alert Type</th>
+                            <th>Severity</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alertsBody">
+                        <tr class="empty-row">
+                            <td colspan="5">No alerts detected. Click "Simulate Attack" to generate sample data.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ─── Top IPs Table ─────────────────────────── -->
+        <section class="table-card">
+            <div class="table-header">
+                <h2 class="chart-title">🌐 IP Address Activity</h2>
+            </div>
+            <div class="table-wrapper">
+                <table id="ipsTable">
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Requests</th>
+                            <th>Failed</th>
+                            <th>Endpoints</th>
+                            <th>Avg Response</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ipsBody">
+                        <tr class="empty-row">
+                            <td colspan="6">No IP data available yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ─── Footer ─────────────────────────────────────────── -->
+    <footer class="footer">
+        <p>🛡️ Intelligent API Threat Detection System &mdash; Cybersecurity Monitoring Dashboard</p>
+    </footer>
+
+    <!-- ─── Toast Notification ─────────────────────────────── -->
+    <div class="toast" id="toast">
+        <span id="toastMsg"></span>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
